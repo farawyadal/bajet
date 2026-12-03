@@ -20,7 +20,7 @@
   const KUNCI_SIMPAN = 'bajet-bulanan-v1';
   const KUNCI_TETAPAN = 'bajet-bulanan-tetapan';
   // Versi aplikasi untuk footer. Naikkan bersama CACHE dalam sw.js setiap kali dikemas kini.
-  const VERSI = 'v19';
+  const VERSI = 'v20';
 
   const $ = (id) => document.getElementById(id);
 
@@ -170,6 +170,8 @@
       harianBawa: 'Bawa baki ke bulan depan',
       harianBawaNota: 'Kalau tak habis, baki tambah ke duit bulan depan. Kalau terlebih, ditolak.',
       harianTutup: 'Tutup',
+      harianLain: '+ Lain',
+      harianKembali: 'Kembali ke menu utama',
       harianHariIni: 'Hari ini',
       harianSemalam: 'Semalam',
       harianCatatTajuk: 'Catat belanja',
@@ -561,6 +563,8 @@
       harianBawa: 'Carry balance to next month',
       harianBawaNota: 'Anything left is added to next month. Overspending is deducted.',
       harianTutup: 'Close',
+      harianLain: '+ Other',
+      harianKembali: 'Back to main menu',
       harianHariIni: 'Today',
       harianSemalam: 'Yesterday',
       harianCatatTajuk: 'Log spending',
@@ -3370,6 +3374,9 @@
     }
     h += '<p class="hr-nota">' + esc(pecah2) + '</p>';
     if (!kira.ada_item) h += '<p class="hr-nota">' + esc(t('harianTiadaItem')) + '</p>';
+    $('hrAtas').innerHTML = h;
+    $('hrBulan').textContent = namaSheet(k);
+    h = '';
     if (!e.length) h += '<p class="kosong">' + esc(t('harianKosong')) + '</p>';
     else {
       let akhir = null;
@@ -3386,7 +3393,7 @@
       });
       h += '</ul>';
     }
-    $('hrIsi').innerHTML = h;
+    $('hrSenarai').innerHTML = h;
     $('hrBawa').checked = data.harian.bawa;
   }
 
@@ -3404,8 +3411,19 @@
     return semua.map((n, x) => ({ n, x })).sort((a, b) => (kira[b.n] || 0) - (kira[a.n] || 0) || a.x - b.x).slice(0, 8).map((v) => v.n);
   };
 
-  function paparChipHarian() {
-    $('hrChip').innerHTML = senaraiLabel(hrKeadaan.jenis).map((n) => '<button type="button" class="pil-chip' + (n === $('hrLabel').value.trim() ? ' pilih' : '') + '" data-lbl="' + esc(n) + '">' + esc(n) + '</button>').join('');
+  // Chip dilukis sekali semasa borang dibuka; bila ditekan hanya kelas berubah, supaya skrin tak melompat.
+  function paparChipHarian(semasa) {
+    const senarai = senaraiLabel(hrKeadaan.jenis);
+    if (semasa && !senarai.includes(semasa)) senarai.push(semasa);
+    $('hrChip').innerHTML = senarai.map((n) => '<button type="button" class="pil-chip" data-lbl="' + esc(n) + '">' + esc(n) + '</button>').join('') +
+      '<button type="button" class="pil-chip lain" data-lain="1">' + esc(t('harianLain')) + '</button>';
+    tandaChip();
+    $('hrLainBaris').hidden = true;
+  }
+
+  function tandaChip() {
+    const v = $('hrLabel').value.trim();
+    $('hrChip').querySelectorAll('[data-lbl]').forEach((b) => b.classList.toggle('pilih', b.dataset.lbl === v));
   }
 
   function kiraBakiHarian() {
@@ -3437,7 +3455,7 @@
     $('hrTarikh').value = lama ? lama.d : hariIniIso();
     $('hrPadam').hidden = !lama;
     $('hrRalat').hidden = true;
-    paparChipHarian();
+    paparChipHarian(lama ? lama.l : '');
     kiraBakiHarian();
     hrBorang.showModal();
     $('hrJumlah').focus();
@@ -3460,22 +3478,31 @@
   $('jhrBuka').addEventListener('click', bukaHarian);
   $('jhrTambah').addEventListener('click', () => { if (data.sheets[lihat]) bukaBorangHarian('b'); });
   $('btnHarian').addEventListener('click', () => { if (!senaraiKunci().length) { menu.close(); toast(t('tiadaData')); return; } bukaHarian(); });
-  $('hrTutup').addEventListener('click', () => hHarian.close());
+  $('hrKembali').addEventListener('click', () => hHarian.close());
   $('hrCatat').addEventListener('click', () => bukaBorangHarian('b'));
   $('hrTopup').addEventListener('click', () => bukaBorangHarian('t'));
   $('hrBawa').addEventListener('change', () => { data.harian.bawa = $('hrBawa').checked; selepasHarian(); });
-  $('hrIsi').addEventListener('click', (ev) => {
+  $('hrSenarai').addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-eid]');
     if (b) bukaBorangHarian(null, b.dataset.eid);
   });
   $('hrBatal').addEventListener('click', () => hrBorang.close());
   $('hrJumlah').addEventListener('input', kiraBakiHarian);
-  $('hrLabel').addEventListener('input', paparChipHarian);
+  $('hrLabel').addEventListener('input', tandaChip);
+  $('hrChip').addEventListener('pointerdown', (ev) => { if (ev.target.closest('button')) ev.preventDefault(); });
   $('hrChip').addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-lbl]');
+    const b = ev.target.closest('button');
     if (!b) return;
+    if (b.dataset.lain) {
+      $('hrLainBaris').hidden = false;
+      $('hrLabel').value = '';
+      tandaChip();
+      $('hrLabel').focus({ preventScroll: true });
+      return;
+    }
     $('hrLabel').value = b.dataset.lbl;
-    paparChipHarian();
+    $('hrLainBaris').hidden = true;
+    tandaChip();
   });
   $('hrHariIni').addEventListener('click', () => { $('hrTarikh').value = hariIniIso(); });
   $('hrSemalam').addEventListener('click', () => { const d = hariIni(); $('hrTarikh').value = isoDari(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); });

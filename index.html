@@ -314,16 +314,21 @@ try {
   </div>
 </dialog>
 
-<dialog class="helai helai-tinggi" id="harianHelai" aria-labelledby="hrTajukH">
-  <h2 id="hrTajukH" data-i18n="harian">Belanja harian</h2>
-  <div id="hrIsi"></div>
-  <label class="semak"><input id="hrBawa" type="checkbox"><span><span data-i18n="harianBawa">Bawa baki ke bulan depan</span><small class="medan-nota" data-i18n="harianBawaNota"></small></span></label>
-  <div class="borang-btn">
-    <button class="btn" id="hrTutup" type="button" data-i18n="harianTutup">Tutup</button>
-    <span class="renggang"></span>
-    <button class="btn" id="hrTopup" type="button" data-i18n="harianTopup">+ Topup</button>
-    <button class="btn utama" id="hrCatat" type="button" data-i18n="harianCatat">+ Catat belanja</button>
-  </div>
+<dialog class="helai skrin-harian" id="harianHelai" aria-labelledby="hrTajukH">
+  <header class="hr-kepala">
+    <button class="hr-kembali" id="hrKembali" type="button" data-i18n-aria="harianKembali" aria-label="Kembali ke menu utama">‹</button>
+    <h2 id="hrTajukH" data-i18n="harian">Belanja harian</h2>
+    <span class="hr-bulan" id="hrBulan"></span>
+  </header>
+  <div class="hr-atas" id="hrAtas"></div>
+  <div class="hr-skrol" id="hrSenarai"></div>
+  <footer class="hr-kaki">
+    <label class="semak"><input id="hrBawa" type="checkbox"><span data-i18n="harianBawa">Bawa baki ke bulan depan</span></label>
+    <div class="hr-kaki-btn">
+      <button class="btn" id="hrTopup" type="button" data-i18n="harianTopup">+ Topup</button>
+      <button class="btn utama" id="hrCatat" type="button" data-i18n="harianCatat">+ Catat belanja</button>
+    </div>
+  </footer>
 </dialog>
 
 <dialog class="helai" id="hrBorang" aria-labelledby="hrTajuk">
@@ -333,7 +338,7 @@ try {
     <fieldset class="pilih">
       <legend id="hrLabelLegend">Untuk apa</legend>
       <div class="hr-chip" id="hrChip"></div>
-      <input id="hrLabel" type="text" maxlength="30" autocomplete="off">
+      <div id="hrLainBaris" hidden><input id="hrLabel" type="text" maxlength="30" autocomplete="off"></div>
     </fieldset>
     <label class="medan"><span data-i18n="harianNota">Nota (pilihan)</span><input id="hrNota" type="text" maxlength="100" autocomplete="off"></label>
     <div class="medan">

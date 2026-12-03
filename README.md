@@ -136,6 +136,7 @@ MyBajet is a small app for tracking monthly money in, money out and routine paym
 ## Belanja harian
 
 Duit belanja harian diambil dari item **Belanja bulanan** dalam senarai bulan itu.
+- Menu ini buka sebagai skrin penuh dengan butang ‹ untuk balik; hanya senarai belanja yang scroll, butang bawah tetap.
 - Jalur di bawah ringkasan tunjuk baki, bar guna, dan berapa boleh belanja sehari (baki dibahagi hari tinggal sampai gaji seterusnya). Butang **+** untuk catat terus.
 - Catat belanja dengan jumlah, label (Makan, Shopee, TikTok, Runcit, DIY, atau taip sendiri; label disusun ikut paling kerap), nota dan tarikh. Tekan satu baris untuk ubah atau padam.
 - **Topup** menambah duit belanja harian tanpa mengubah senarai gaji utama atau "Belum selesai" (cth. orang bayar hutang, claim). Dalam skrin Bayar hutang ada kotak untuk terus jadikan bayaran yang diterima sebagai topup.
