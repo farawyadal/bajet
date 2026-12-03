@@ -132,3 +132,12 @@ MyBajet is a small app for tracking monthly money in, money out and routine paym
 - Data lives in the browser on each device. To use the same data on your phone and PC, tap the three dots > **Connect Google Drive** on each device with the same Google account. Data is kept in a hidden app folder in your own Drive; the app syncs on open, on return, and two seconds after each change, and the latest change wins.
 - Without sync, save a copy now and then.
 - Payday dates for 2026 and 2027 are built in. The 2028 dates are an estimate, labelled as such, until the official circular is out. Enter or correct a year's dates in the app (tap the payday line under the month name), or edit `tarikh-gaji.js`.
+
+## Belanja harian
+
+Duit belanja harian diambil dari item **Belanja bulanan** dalam senarai bulan itu.
+- Jalur di bawah ringkasan tunjuk baki, bar guna, dan berapa boleh belanja sehari (baki dibahagi hari tinggal sampai gaji seterusnya). Butang **+** untuk catat terus.
+- Catat belanja dengan jumlah, label (Makan, Shopee, TikTok, Runcit, DIY, atau taip sendiri; label disusun ikut paling kerap), nota dan tarikh. Tekan satu baris untuk ubah atau padam.
+- **Topup** menambah duit belanja harian tanpa mengubah senarai gaji utama atau "Belum selesai" (cth. orang bayar hutang, claim). Dalam skrin Bayar hutang ada kotak untuk terus jadikan bayaran yang diterima sebagai topup.
+- **Bawa baki ke bulan depan** (boleh dimatikan): baki bulan lepas ditambah atau ditolak pada bulan baru, kalau bulan lepas ada catatan harian.
+- Disimpan bersama data lain (eksport, import dan selaras Google Drive).

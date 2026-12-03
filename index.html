@@ -32,6 +32,7 @@ try {
   <div class="lekat">
   <header class="atas">
     <div class="bulan-nav">
+      <svg class="logo" viewBox="0 0 48 48" role="img" aria-label="MyBajet"><rect width="48" height="48" rx="10" fill="#1A2238"/><rect x="11" y="12" width="26" height="6" rx="2" fill="#D3E8FB"/><rect x="11" y="21" width="26" height="6" rx="2" fill="#FBD0DE"/><rect x="11" y="30" width="26" height="6" rx="2" fill="#A9E4B4"/><path d="M14 33l2 2 4-4" fill="none" stroke="#1A2238" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h1 id="tajuk">MyBajet</h1>
       <button class="ikon-btn" id="btnSebelum" type="button" data-i18n-aria="bulanSebelum" aria-label="Bulan sebelum">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
@@ -71,6 +72,14 @@ try {
       <div class="t-keluar"><dt data-i18n="keluarPendek">Keluar</dt><dd id="jumKeluar"></dd></div>
       <div class="t-baki"><dt data-i18n="baki">Baki</dt><dd id="jumBaki"></dd></div>
     </dl>
+    <div class="jalur-harian" id="jalurHarian" hidden>
+      <button class="jhr-isi" id="jhrBuka" type="button" aria-label="Belanja harian">
+        <span class="jhr-teks" id="jhrTeks"></span>
+        <span class="jhr-bar" id="jhrBar"><i></i></span>
+        <span class="jhr-nota" id="jhrNota"></span>
+      </button>
+      <button class="jhr-tambah" id="jhrTambah" type="button" aria-label="Catat belanja">+</button>
+    </div>
     <button class="jalur-hutang" id="jalurHutang" type="button" hidden>
       <span class="jh-isi">
         <span><span data-i18n="orangHutang">Orang hutang aku</span> <b class="jh-masuk" id="jhMasuk"></b></span>
@@ -194,6 +203,14 @@ try {
     <label class="pil"><input type="radio" name="tema" value="gelap"><span data-i18n="temaGelap">Gelap</span></label>
   </fieldset>
 
+  <h3 data-i18n="harian">Belanja harian</h3>
+  <div class="menu-senarai">
+    <button class="menu-item" id="btnHarian" type="button">
+      <strong data-i18n="harian">Belanja harian</strong>
+      <span data-i18n="harianNotaMenu">Catat belanja harian, ditolak dari Belanja bulanan</span>
+    </button>
+  </div>
+
   <h3 data-i18n="hutang">Hutang</h3>
   <div class="menu-senarai">
     <button class="menu-item" id="btnHutang" type="button">
@@ -297,6 +314,44 @@ try {
   </div>
 </dialog>
 
+<dialog class="helai helai-tinggi" id="harianHelai" aria-labelledby="hrTajukH">
+  <h2 id="hrTajukH" data-i18n="harian">Belanja harian</h2>
+  <div id="hrIsi"></div>
+  <label class="semak"><input id="hrBawa" type="checkbox"><span><span data-i18n="harianBawa">Bawa baki ke bulan depan</span><small class="medan-nota" data-i18n="harianBawaNota"></small></span></label>
+  <div class="borang-btn">
+    <button class="btn" id="hrTutup" type="button" data-i18n="harianTutup">Tutup</button>
+    <span class="renggang"></span>
+    <button class="btn" id="hrTopup" type="button" data-i18n="harianTopup">+ Topup</button>
+    <button class="btn utama" id="hrCatat" type="button" data-i18n="harianCatat">+ Catat belanja</button>
+  </div>
+</dialog>
+
+<dialog class="helai" id="hrBorang" aria-labelledby="hrTajuk">
+  <form id="hrForm" method="dialog" novalidate>
+    <h2 id="hrTajuk">Catat belanja</h2>
+    <label class="medan"><span id="hrJumlahLabel">Berapa (RM)</span><input id="hrJumlah" class="hr-besar" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+    <fieldset class="pilih">
+      <legend id="hrLabelLegend">Untuk apa</legend>
+      <div class="hr-chip" id="hrChip"></div>
+      <input id="hrLabel" type="text" maxlength="30" autocomplete="off">
+    </fieldset>
+    <label class="medan"><span data-i18n="harianNota">Nota (pilihan)</span><input id="hrNota" type="text" maxlength="100" autocomplete="off"></label>
+    <div class="medan">
+      <span data-i18n="harianTarikh">Tarikh</span>
+      <div class="hr-tarikh"><button class="btn" id="hrHariIni" type="button" data-i18n="harianHariIni">Hari ini</button><button class="btn" id="hrSemalam" type="button" data-i18n="harianSemalam">Semalam</button><input id="hrTarikh" type="date" aria-label="Tarikh"></div>
+    </div>
+    <p class="b-selepas"><span id="hrSelepasLabel">Baki selepas ini</span><b id="hrSelepas"></b></p>
+    <p class="hr-nota" id="hrNotaTopup" data-i18n="harianNotaTopup" hidden></p>
+    <p class="ralat" id="hrRalat" role="alert" hidden></p>
+    <div class="borang-btn">
+      <button class="btn bahaya" id="hrPadam" type="button" data-i18n="padam" hidden>Padam</button>
+      <span class="renggang"></span>
+      <button class="btn" id="hrBatal" type="button" data-i18n="batal">Batal</button>
+      <button class="btn utama" type="submit" data-i18n="simpan">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog class="helai" id="hBorangHelai" aria-labelledby="hBorangTajuk">
   <form id="hBorangForm" novalidate>
     <h2 id="hBorangTajuk">Tambah hutang</h2>
@@ -345,6 +400,7 @@ try {
     <label class="semak" id="bMedanBayar" hidden><input id="bDahBayar" type="checkbox"><span data-i18n="dahDibayarTerus">Dah dibayar, tanda selesai terus</span></label>
     <p class="b-jadual" id="bNotaJadual" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span></span></p>
     <label class="semak"><input id="bUlang" type="checkbox"><span data-i18n="ulangKotak">Ulang jumlah ini setiap bulan sehingga habis</span></label>
+    <label class="semak" id="bMedanHarian" hidden><input id="bKeHarian" type="checkbox"><span data-i18n="kHarianTopup">Masukkan juga ke duit belanja harian (topup)</span></label>
     <p class="ralat" id="bRalat" role="alert" hidden></p>
     <div class="borang-btn">
       <span class="renggang"></span>

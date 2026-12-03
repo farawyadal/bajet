@@ -20,7 +20,7 @@
   const KUNCI_SIMPAN = 'bajet-bulanan-v1';
   const KUNCI_TETAPAN = 'bajet-bulanan-tetapan';
   // Versi aplikasi untuk footer. Naikkan bersama CACHE dalam sw.js setiap kali dikemas kini.
-  const VERSI = 'v18';
+  const VERSI = 'v19';
 
   const $ = (id) => document.getElementById(id);
 
@@ -152,6 +152,47 @@
       ditandaDahBayar: '{n} bayaran ditanda dah dibayar',
       versiBaru: 'Semak versi baru',
       memuatVersi: 'Memuat versi terbaru…',
+      harian: 'Belanja harian',
+      harianStrip: 'Belanja harian: baki {b} / {j}',
+      harianSehari: 'Boleh belanja {s} sehari lagi, {n} hari',
+      harianHabis: 'Duit belanja harian dah habis',
+      harianGuna: 'Guna {g} · baki {b}',
+      harianDahGuna: 'Dah guna RM {g} daripada RM {j}',
+      harianSehariKotak: 'boleh belanja sehari',
+      harianHariIniKotak: 'belanja hari ini',
+      harianHariLagi: '{n} hari lagi sampai gaji seterusnya ({t}).',
+      harianPecah: 'Belanja bulanan RM {a}',
+      harianPecahTopup: ' + topup RM {a}',
+      harianPecahBawa: ' + bawa RM {a}',
+      harianKosong: 'Belum ada belanja dicatat bulan ni.',
+      harianCatat: '+ Catat belanja',
+      harianTopup: '+ Topup',
+      harianBawa: 'Bawa baki ke bulan depan',
+      harianBawaNota: 'Kalau tak habis, baki tambah ke duit bulan depan. Kalau terlebih, ditolak.',
+      harianTutup: 'Tutup',
+      harianHariIni: 'Hari ini',
+      harianSemalam: 'Semalam',
+      harianCatatTajuk: 'Catat belanja',
+      harianTopupTajuk: 'Topup duit belanja',
+      harianUbahTajuk: 'Ubah belanja',
+      harianUbahTopup: 'Ubah topup',
+      harianBerapa: 'Berapa (RM)',
+      harianBerapaMasuk: 'Berapa masuk (RM)',
+      harianUntukApa: 'Untuk apa',
+      harianDariMana: 'Duit dari mana',
+      harianNota: 'Nota (pilihan)',
+      harianTarikh: 'Tarikh',
+      harianBakiSelepas: 'Baki selepas ini',
+      harianBakiTopup: 'Baki selepas topup',
+      harianNotaTopup: 'Topup cuma masuk duit belanja harian. Senarai gaji utama dan "Belum selesai" tak berubah.',
+      harianTiadaItem: 'Tiada item "Belanja bulanan" dalam senarai bulan ni, jadi duit harian bermula dari topup sahaja.',
+      harianRalat: 'Masukkan jumlah lebih daripada 0.',
+      harianDicatat: 'Dicatat RM {j}',
+      harianTopupMasuk: 'Topup RM {j} masuk ke belanja harian',
+      harianDipadam: 'Dipadam',
+      harianNotaMenu: 'Catat belanja harian, ditolak dari Belanja bulanan',
+      kHarianTopup: 'Masukkan juga ke duit belanja harian (topup)',
+      sumberHutang: 'Bayar hutang',
       hentikanUlang: 'Hentikan ulang',
       jumlahPct: 'Jumlah',
       fArah: 'Siapa hutang siapa',
@@ -502,6 +543,47 @@
       ditandaDahBayar: '{n} payments marked as paid',
       versiBaru: 'Check for new version',
       memuatVersi: 'Loading the latest version…',
+      harian: 'Daily spending',
+      harianStrip: 'Daily spending: balance {b} / {j}',
+      harianSehari: 'You can spend {s} a day, {n} days left',
+      harianHabis: 'Daily spending money is used up',
+      harianGuna: 'Used {g} · left {b}',
+      harianDahGuna: 'Used RM {g} of RM {j}',
+      harianSehariKotak: 'to spend per day',
+      harianHariIniKotak: 'spent today',
+      harianHariLagi: '{n} days until next payday ({t}).',
+      harianPecah: 'Monthly spending RM {a}',
+      harianPecahTopup: ' + top-up RM {a}',
+      harianPecahBawa: ' + carried RM {a}',
+      harianKosong: 'No spending logged this month.',
+      harianCatat: '+ Log spending',
+      harianTopup: '+ Top up',
+      harianBawa: 'Carry balance to next month',
+      harianBawaNota: 'Anything left is added to next month. Overspending is deducted.',
+      harianTutup: 'Close',
+      harianHariIni: 'Today',
+      harianSemalam: 'Yesterday',
+      harianCatatTajuk: 'Log spending',
+      harianTopupTajuk: 'Top up spending money',
+      harianUbahTajuk: 'Edit spending',
+      harianUbahTopup: 'Edit top-up',
+      harianBerapa: 'Amount (RM)',
+      harianBerapaMasuk: 'Amount in (RM)',
+      harianUntukApa: 'What for',
+      harianDariMana: 'Where from',
+      harianNota: 'Note (optional)',
+      harianTarikh: 'Date',
+      harianBakiSelepas: 'Balance after this',
+      harianBakiTopup: 'Balance after top-up',
+      harianNotaTopup: 'Top-ups only go into daily spending. The main payment list and "Still to pay" do not change.',
+      harianTiadaItem: 'There is no "Belanja bulanan" item in this month, so daily money starts from top-ups only.',
+      harianRalat: 'Enter an amount above 0.',
+      harianDicatat: 'Logged RM {j}',
+      harianTopupMasuk: 'Top-up RM {j} added to daily spending',
+      harianDipadam: 'Deleted',
+      harianNotaMenu: 'Log daily spending, deducted from Belanja bulanan',
+      kHarianTopup: 'Also add to daily spending money (top-up)',
+      sumberHutang: 'Debt payment',
       hentikanUlang: 'Stop repeating',
       jumlahPct: 'Total',
       fArah: 'Who owes whom',
@@ -866,7 +948,7 @@
   // hutang: [{ id, arah: 'masuk' (orang hutang aku) | 'keluar' (aku hutang), nama, jumlah, tarikh, telefon, nota, ulang }]
   // gabungan, tertunda: lihat bersihGabungan dan bersihTertunda.
   // aliasSlip: nama dalam slip gaji (dinormalkan) → nama dalam MyBajet ('' = abaikan).
-  let data = { v: 1, sheets: {}, gaji: {}, kumpulan: [], hutang: [], gabungan: [], tertunda: [], aliasSlip: {}, diubah: 0 };
+  let data = { v: 1, sheets: {}, gaji: {}, kumpulan: [], hutang: [], gabungan: [], tertunda: [], aliasSlip: {}, harian: { bawa: true, bulan: {}, lbl: { b: {}, t: {} } }, diubah: 0 };
   let lihat = null; // kunci sheet yang sedang dipapar
 
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -950,6 +1032,24 @@
     return a.filter((x) => x && typeof x.id === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(x.kunci) && x.item)
       .map((x) => ({ id: x.id.slice(0, 40), kunci: x.kunci, item: bersihItem(x.item) }))
       .filter((x) => x.item.hutang || x.item.gabungan);
+  }
+  // harian: { bawa, bulan: { 'YYYY-MM': [{ id, d: 'YYYY-MM-DD', j: sen, l: label, n: nota, t: 'b' belanja | 't' topup }] }, lbl: { b: {nama: kali}, t: {} } }
+  function bersihHarian(o) {
+    const keluar = { bawa: true, bulan: {}, lbl: { b: {}, t: {} } };
+    if (!o || typeof o !== 'object') return keluar;
+    keluar.bawa = o.bawa !== false;
+    Object.keys(o.bulan || {}).forEach((k) => {
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(k) || !Array.isArray(o.bulan[k])) return;
+      const s = o.bulan[k].filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && Number.isInteger(e.j) && e.j > 0 && e.j <= 1e10 && (e.t === 'b' || e.t === 't'))
+        .slice(0, 3000)
+        .map((e) => ({ id: typeof e.id === 'string' && e.id ? e.id.slice(0, 40) : uid(), d: e.d, j: e.j, l: String(e.l || '').slice(0, 30), n: String(e.n || '').slice(0, 100), t: e.t }));
+      if (s.length) keluar.bulan[k] = s;
+    });
+    ['b', 't'].forEach((x) => {
+      const p = (o.lbl && o.lbl[x]) || {};
+      Object.keys(p).slice(0, 40).forEach((n) => { const v = Number(p[n]); if (n && Number.isFinite(v) && v > 0) keluar.lbl[x][String(n).slice(0, 30)] = Math.min(Math.round(v), 1e6); });
+    });
+    return keluar;
   }
   function bersihAlias(o) {
     const keluar = {};
@@ -1121,7 +1221,7 @@
       const mentah = localStorage.getItem(KUNCI_SIMPAN);
       if (!mentah) return;
       const j = JSON.parse(mentah);
-      if (j && j.sheets) data = { v: 1, sheets: bersihSheets(j.sheets), gaji: bersihGaji(j.gaji), kumpulan: bersihKumpulan(j.kumpulan), hutang: bersihHutang(j.hutang), gabungan: bersihGabungan(j.gabungan), tertunda: bersihTertunda(j.tertunda), aliasSlip: bersihAlias(j.aliasSlip), diubah: Number(j.diubah) || 0 };
+      if (j && j.sheets) data = { v: 1, sheets: bersihSheets(j.sheets), gaji: bersihGaji(j.gaji), kumpulan: bersihKumpulan(j.kumpulan), hutang: bersihHutang(j.hutang), gabungan: bersihGabungan(j.gabungan), tertunda: bersihTertunda(j.tertunda), aliasSlip: bersihAlias(j.aliasSlip), harian: bersihHarian(j.harian), diubah: Number(j.diubah) || 0 };
       kemasGabungan();
       pastikanKumpulan();
     } catch (e) {
@@ -1255,6 +1355,10 @@
       const baki = bakiSasaran(h);
       const selepas = h.arah === 'keluar' && !i.paid;
       catatan += '<small class="chip-hutang ' + h.arah + '">' + esc(selepas ? t('chipSelepas', { j: fmt(Math.max(0, baki - keSen(i.amount))) }) : t('chipBaki', { j: fmt(baki) })) + '</small>';
+    }
+    if (i.type === 'out' && NAMA_POOL.test(i.name) && lihat && entriHarian(lihat).length) {
+      const kh = kiraHarian(lihat);
+      catatan += '<small class="chip-hutang ' + (kh.baki < 0 ? 'keluar' : 'masuk') + '">' + esc(t('harianGuna', { g: fmt(kh.guna), b: fmt(kh.baki) })) + '</small>';
     }
     return (
       '<li class="' + kelas + '" data-id="' + i.id + '">' +
@@ -1435,6 +1539,7 @@
     paparKepala();
     paparRingkas();
     paparSenarai();
+    paparHarian();
     paparJalurHutang();
   }
 
@@ -2045,7 +2150,7 @@
     if (!senaraiKunci().length) { menu.close(); toast(t('tiadaData')); return; }
     const d = new Date();
     const nama = 'mybajet-' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '.json';
-    const isi = JSON.stringify({ app: 'bajet-bulanan', v: 1, disimpan: d.toISOString(), sheets: data.sheets, gaji: data.gaji, kumpulan: data.kumpulan, hutang: data.hutang, gabungan: data.gabungan, tertunda: data.tertunda, aliasSlip: data.aliasSlip }, null, 2);
+    const isi = JSON.stringify({ app: 'bajet-bulanan', v: 1, disimpan: d.toISOString(), sheets: data.sheets, gaji: data.gaji, kumpulan: data.kumpulan, hutang: data.hutang, gabungan: data.gabungan, tertunda: data.tertunda, aliasSlip: data.aliasSlip, harian: data.harian }, null, 2);
     const url = URL.createObjectURL(new Blob([isi], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
@@ -2078,7 +2183,7 @@
       const baru = bersihSheets(j.sheets);
       if (!Object.keys(baru).length) { toast(t('failTiadaBulan')); return; }
       if (senaraiKunci().length && !(await sahkan({ tajuk: t('sahGantiSemua'), teks: t('sahGantiSemuaTeks'), ya: t('ganti'), bahaya: true }))) return;
-      data = { v: 1, sheets: baru, gaji: bersihGaji(j.gaji), kumpulan: bersihKumpulan(j.kumpulan), hutang: bersihHutang(j.hutang), gabungan: bersihGabungan(j.gabungan), tertunda: bersihTertunda(j.tertunda), aliasSlip: bersihAlias(j.aliasSlip) };
+      data = { v: 1, sheets: baru, gaji: bersihGaji(j.gaji), kumpulan: bersihKumpulan(j.kumpulan), hutang: bersihHutang(j.hutang), gabungan: bersihGabungan(j.gabungan), tertunda: bersihTertunda(j.tertunda), aliasSlip: bersihAlias(j.aliasSlip), harian: bersihHarian(j.harian) };
       kemasGabungan();
       pastikanKumpulan();
       simpan();
@@ -3120,11 +3225,14 @@
     $('bDahBayar').checked = false;
     paparBulanB();
     paparPilihanBayar(kod || null);
+    $('bKeHarian').checked = false;
+    kemasKeHarian();
     hBayar.showModal();
     $('bJumlah').focus();
   }
 
-  hBayar.querySelectorAll('input[name="arahB"]').forEach((r) => r.addEventListener('change', () => paparPilihanBayar(null)));
+  const kemasKeHarian = () => { $('bMedanHarian').hidden = arahBayar() !== 'masuk'; if (arahBayar() !== 'masuk') $('bKeHarian').checked = false; };
+  hBayar.querySelectorAll('input[name="arahB"]').forEach((r) => r.addEventListener('change', () => { paparPilihanBayar(null); kemasKeHarian(); }));
   $('bSenaraiH').addEventListener('change', kiraBayar);
   $('bBulan').addEventListener('change', () => {
     // Bulan lepas: bayaran dah berlaku, jadi tanda selesai terus.
@@ -3168,11 +3276,229 @@
     if (baru.type === 'out' && data.sheets[k] && $('bDahBayar').checked) baru.paid = true;
     if (data.sheets[k]) letakItem(data.sheets[k].items, baru);
     else data.tertunda.push({ id: uid(), kunci: k, item: baru });
+    if (s.arah === 'masuk' && $('bKeHarian').checked) {
+      const kh = kunciUtama();
+      if (kh) tambahEntriHarian(kh, { d: $('bTarikh').value || hariIniIso(), j: keSen(j), l: t('sumberHutang'), n: (s.nama || '').slice(0, 100), t: 't' });
+    }
     hBayar.close();
     selepasHutang();
     toast(data.sheets[k] ? t('bayaranMasuk', { j: fmt(keSen(j)), s: namaSheet(k) }) : t('dijadualkan', { j: fmt(keSen(j)), s: namaSheet(k) }));
   });
 
+
+
+  /* ---------- Belanja harian ---------- */
+
+  // Duit belanja harian = item "Belanja bulanan" dalam senarai bulan itu + topup + baki bulan lepas (kalau dibawa).
+  // Setiap belanja yang dicatat ditolak dari situ. Topup tak masuk senarai gaji utama.
+  const NAMA_POOL = /^\s*belanja\s*bulanan\s*$/i;
+  const LABEL_LALAI = ['Makan', 'Shopee', 'TikTok', 'Runcit', 'DIY'];
+  const itemHarian = (k) => (data.sheets[k] ? data.sheets[k].items.filter((i) => i.type === 'out' && NAMA_POOL.test(i.name)) : []);
+  const entriHarian = (k) => data.harian.bulan[k] || [];
+  const tambahSen = (senarai, jenis) => senarai.filter((e) => e.t === jenis).reduce((a, e) => a + e.j, 0);
+
+  function kiraHarian(k, dalam) {
+    const items = itemHarian(k);
+    const e = entriHarian(k);
+    const asas = items.reduce((a, i) => a + keSen(i.amount), 0);
+    const topup = tambahSen(e, 't');
+    const guna = tambahSen(e, 'b');
+    let bawa = 0;
+    if (data.harian.bawa && (dalam || 0) < 12) {
+      const p = kunciSebelum(k);
+      if (entriHarian(p).length) bawa = kiraHarian(p, (dalam || 0) + 1).baki;
+    }
+    const jumlah = asas + bawa + topup;
+    return { ada: items.length > 0 || e.length > 0, ada_item: items.length > 0, asas, bawa, topup, guna, jumlah, baki: jumlah - guna };
+  }
+
+  const tarikhDariIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const isoDari = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+  function hariTinggal(k) {
+    const n = pecah(kunciSelepas(k));
+    const g = tarikhGaji(n.y, n.m);
+    return { g, n: bezaHari(g, hariIni()) };
+  }
+
+  function paparHarian() {
+    const k = lihat;
+    const kira = k && data.sheets[k] ? kiraHarian(k) : null;
+    const kotak = $('jalurHarian');
+    kotak.hidden = !kira || !kira.ada;
+    if (kotak.hidden) return;
+    const p = Math.min(100, Math.max(0, kira.jumlah > 0 ? (kira.guna / kira.jumlah) * 100 : 100));
+    $('jhrTeks').innerHTML = esc(t('harianStrip', { b: 'RM ' + fmt(kira.baki), j: fmt(kira.jumlah).replace(/\.00$/, '') })).replace(esc('RM ' + fmt(kira.baki)), '<b class="' + (kira.baki < 0 ? 'jhr-kurang' : 'jhr-ok') + '">' + esc('RM ' + fmt(kira.baki)) + '</b>');
+    $('jhrBar').firstElementChild.style.width = p + '%';
+    $('jhrBar').classList.toggle('kurang', kira.baki < 0);
+    const ht = hariTinggal(k);
+    let nota = '';
+    if (k === kunciUtama() && ht.n >= 1) {
+      nota = kira.baki > 0
+        ? t('harianSehari', { s: 'RM ' + fmt(Math.floor(kira.baki / ht.n)), n: ht.n })
+        : t('harianHabis');
+    }
+    $('jhrNota').textContent = nota;
+    $('jhrNota').hidden = !nota;
+  }
+
+  const hHarian = $('harianHelai');
+  const hrBorang = $('hrBorang');
+  let hrKeadaan = null; // { jenis: 'b' | 't', id: string | null, k }
+
+  function paparDialogHarian() {
+    const k = lihat;
+    const kira = kiraHarian(k);
+    const e = entriHarian(k).slice().sort((x, y) => (x.d === y.d ? 0 : x.d < y.d ? 1 : -1));
+    const hariIniS = hariIniIso();
+    const semalamS = isoDari(new Date(hariIni().getFullYear(), hariIni().getMonth(), hariIni().getDate() - 1));
+    const belanjaHariIni = e.filter((x) => x.d === hariIniS && x.t === 'b').reduce((a, x) => a + x.j, 0);
+    const p = Math.min(100, Math.max(0, kira.jumlah > 0 ? (kira.guna / kira.jumlah) * 100 : 100));
+    const ht = hariTinggal(k);
+    const semasa = k === kunciUtama() && ht.n >= 1;
+    let pecah2 = t('harianPecah', { a: fmt(kira.asas) });
+    if (kira.topup) pecah2 += t('harianPecahTopup', { a: fmt(kira.topup) });
+    if (kira.bawa) pecah2 += t('harianPecahBawa', { a: fmt(kira.bawa) });
+    let h = '<div class="hr-kad' + (kira.baki < 0 ? ' kurang' : '') + '">' +
+      '<div class="hr-baki"><span>' + esc(t('baki')) + '</span><strong>RM ' + (kira.baki < 0 ? '−' : '') + fmt(Math.abs(kira.baki)) + '</strong></div>' +
+      '<div class="hr-bar"><i style="width:' + p + '%"></i></div>' +
+      '<div class="hr-bawah"><span>' + esc(t('harianDahGuna', { g: fmt(kira.guna), j: fmt(kira.jumlah) })) + '</span><span>' + Math.round(p) + '%</span></div></div>';
+    if (semasa) {
+      h += '<div class="hr-dua"><div><b>RM ' + fmt(kira.baki > 0 ? Math.floor(kira.baki / ht.n) : 0) + '</b><span>' + esc(t('harianSehariKotak')) + '</span></div>' +
+        '<div><b class="hr-merah">RM ' + fmt(belanjaHariIni) + '</b><span>' + esc(t('harianHariIniKotak')) + '</span></div></div>' +
+        '<p class="hr-nota">' + esc(t('harianHariLagi', { n: ht.n, t: tarikhPendek(ht.g) })) + '</p>';
+    }
+    h += '<p class="hr-nota">' + esc(pecah2) + '</p>';
+    if (!kira.ada_item) h += '<p class="hr-nota">' + esc(t('harianTiadaItem')) + '</p>';
+    if (!e.length) h += '<p class="kosong">' + esc(t('harianKosong')) + '</p>';
+    else {
+      let akhir = null;
+      h += '<ul class="hr-senarai">';
+      e.forEach((x) => {
+        if (x.d !== akhir) {
+          akhir = x.d;
+          const jum = e.filter((y) => y.d === x.d).reduce((a, y) => a + (y.t === 'b' ? -y.j : y.j), 0);
+          const nama = x.d === hariIniS ? t('harianHariIni') + ', ' + tarikhPenuh(tarikhDariIso(x.d)) : x.d === semalamS ? t('harianSemalam') + ', ' + tarikhPenuh(tarikhDariIso(x.d)) : tarikhPenuh(tarikhDariIso(x.d));
+          h += '<li class="hr-hari"><span>' + esc(nama) + '</span><span>' + (jum < 0 ? '−' : '+') + fmt(Math.abs(jum)) + '</span></li>';
+        }
+        h += '<li><button type="button" class="hr-baris" data-eid="' + esc(x.id) + '"><span>' + esc(x.l || (x.t === 't' ? t('harianTopupTajuk') : t('harian'))) +
+          (x.n ? '<small>' + esc(x.n) + '</small>' : '') + '</span><span class="' + (x.t === 't' ? 'hr-masuk' : '') + '">' + (x.t === 't' ? '+' : '−') + fmt(x.j) + '</span></button></li>';
+      });
+      h += '</ul>';
+    }
+    $('hrIsi').innerHTML = h;
+    $('hrBawa').checked = data.harian.bawa;
+  }
+
+  function bukaHarian() {
+    if (!senaraiKunci().length || !data.sheets[lihat]) return;
+    if (menu.open) menu.close();
+    paparDialogHarian();
+    if (!hHarian.open) hHarian.showModal();
+  }
+
+  const senaraiLabel = (jenis) => {
+    const lalai = jenis === 'b' ? LABEL_LALAI : [t('sumberHutang'), 'Claim', 'Lain-lain'];
+    const kira = data.harian.lbl[jenis] || {};
+    const semua = Array.from(new Set(lalai.concat(Object.keys(kira))));
+    return semua.map((n, x) => ({ n, x })).sort((a, b) => (kira[b.n] || 0) - (kira[a.n] || 0) || a.x - b.x).slice(0, 8).map((v) => v.n);
+  };
+
+  function paparChipHarian() {
+    $('hrChip').innerHTML = senaraiLabel(hrKeadaan.jenis).map((n) => '<button type="button" class="pil-chip' + (n === $('hrLabel').value.trim() ? ' pilih' : '') + '" data-lbl="' + esc(n) + '">' + esc(n) + '</button>').join('');
+  }
+
+  function kiraBakiHarian() {
+    const kira = kiraHarian(hrKeadaan.k);
+    let baki = kira.baki;
+    if (hrKeadaan.id) {
+      const lama = entriHarian(hrKeadaan.k).find((x) => x.id === hrKeadaan.id);
+      if (lama) baki += lama.t === 'b' ? lama.j : -lama.j;
+    }
+    const j = bacaJumlah($('hrJumlah').value);
+    const sen = j ? keSen(j) : 0;
+    const selepas = baki + (hrKeadaan.jenis === 'b' ? -sen : sen);
+    $('hrSelepas').textContent = 'RM ' + (selepas < 0 ? '−' : '') + fmt(Math.abs(selepas));
+  }
+
+  function bukaBorangHarian(jenis, id) {
+    const k = lihat;
+    const lama = id ? entriHarian(k).find((x) => x.id === id) : null;
+    hrKeadaan = { jenis: lama ? lama.t : jenis, id: lama ? lama.id : null, k };
+    const topup = hrKeadaan.jenis === 't';
+    $('hrTajuk').textContent = t(lama ? (topup ? 'harianUbahTopup' : 'harianUbahTajuk') : (topup ? 'harianTopupTajuk' : 'harianCatatTajuk'));
+    $('hrJumlahLabel').textContent = t(topup ? 'harianBerapaMasuk' : 'harianBerapa');
+    $('hrLabelLegend').textContent = t(topup ? 'harianDariMana' : 'harianUntukApa');
+    $('hrSelepasLabel').textContent = t(topup ? 'harianBakiTopup' : 'harianBakiSelepas');
+    $('hrNotaTopup').hidden = !topup;
+    $('hrJumlah').value = lama ? lama.j / 100 : '';
+    $('hrLabel').value = lama ? lama.l : '';
+    $('hrNota').value = lama ? lama.n : '';
+    $('hrTarikh').value = lama ? lama.d : hariIniIso();
+    $('hrPadam').hidden = !lama;
+    $('hrRalat').hidden = true;
+    paparChipHarian();
+    kiraBakiHarian();
+    hrBorang.showModal();
+    $('hrJumlah').focus();
+  }
+
+  function tambahEntriHarian(k, e) {
+    if (!data.harian.bulan[k]) data.harian.bulan[k] = [];
+    data.harian.bulan[k].push(Object.assign({ id: uid() }, e));
+    const l = (e.l || '').trim();
+    if (l) {
+      const peta = data.harian.lbl[e.t];
+      peta[l] = (peta[l] || 0) + 1;
+      const kunciLbl = Object.keys(peta);
+      if (kunciLbl.length > 40) kunciLbl.sort((x, y) => peta[x] - peta[y]).slice(0, kunciLbl.length - 40).forEach((x) => delete peta[x]);
+    }
+  }
+
+  function selepasHarian() { simpan(); papar(); if (hHarian.open) paparDialogHarian(); }
+
+  $('jhrBuka').addEventListener('click', bukaHarian);
+  $('jhrTambah').addEventListener('click', () => { if (data.sheets[lihat]) bukaBorangHarian('b'); });
+  $('btnHarian').addEventListener('click', () => { if (!senaraiKunci().length) { menu.close(); toast(t('tiadaData')); return; } bukaHarian(); });
+  $('hrTutup').addEventListener('click', () => hHarian.close());
+  $('hrCatat').addEventListener('click', () => bukaBorangHarian('b'));
+  $('hrTopup').addEventListener('click', () => bukaBorangHarian('t'));
+  $('hrBawa').addEventListener('change', () => { data.harian.bawa = $('hrBawa').checked; selepasHarian(); });
+  $('hrIsi').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-eid]');
+    if (b) bukaBorangHarian(null, b.dataset.eid);
+  });
+  $('hrBatal').addEventListener('click', () => hrBorang.close());
+  $('hrJumlah').addEventListener('input', kiraBakiHarian);
+  $('hrLabel').addEventListener('input', paparChipHarian);
+  $('hrChip').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-lbl]');
+    if (!b) return;
+    $('hrLabel').value = b.dataset.lbl;
+    paparChipHarian();
+  });
+  $('hrHariIni').addEventListener('click', () => { $('hrTarikh').value = hariIniIso(); });
+  $('hrSemalam').addEventListener('click', () => { const d = hariIni(); $('hrTarikh').value = isoDari(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); });
+  $('hrPadam').addEventListener('click', () => {
+    if (!hrKeadaan || !hrKeadaan.id) return;
+    data.harian.bulan[hrKeadaan.k] = entriHarian(hrKeadaan.k).filter((x) => x.id !== hrKeadaan.id);
+    hrBorang.close();
+    selepasHarian();
+    toast(t('harianDipadam'));
+  });
+  hrBorang.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const j = bacaJumlah($('hrJumlah').value);
+    if (j === null || j <= 0) { $('hrRalat').textContent = t('harianRalat'); $('hrRalat').hidden = false; $('hrJumlah').focus(); return; }
+    const e = { d: $('hrTarikh').value || hariIniIso(), j: keSen(j), l: $('hrLabel').value.trim().slice(0, 30), n: $('hrNota').value.trim().slice(0, 100), t: hrKeadaan.jenis };
+    if (hrKeadaan.id) {
+      const sedia = entriHarian(hrKeadaan.k).find((x) => x.id === hrKeadaan.id);
+      if (sedia) Object.assign(sedia, e);
+    } else tambahEntriHarian(hrKeadaan.k, e);
+    hrBorang.close();
+    selepasHarian();
+    toast(t(e.t === 't' ? 'harianTopupMasuk' : 'harianDicatat', { j: fmt(e.j) }));
+  });
 
   /* ---------- Selaras melalui Google Drive ---------- */
 
@@ -3304,7 +3630,7 @@
     }
   }
 
-  const isiFail = () => JSON.stringify({ app: 'mybajet', v: 1, diubah: data.diubah, sheets: data.sheets, gaji: data.gaji, kumpulan: data.kumpulan, hutang: data.hutang, gabungan: data.gabungan, tertunda: data.tertunda, aliasSlip: data.aliasSlip });
+  const isiFail = () => JSON.stringify({ app: 'mybajet', v: 1, diubah: data.diubah, sheets: data.sheets, gaji: data.gaji, kumpulan: data.kumpulan, hutang: data.hutang, gabungan: data.gabungan, tertunda: data.tertunda, aliasSlip: data.aliasSlip, harian: data.harian });
 
   async function tulisJauh() {
     if (selaras.fid) {
@@ -3333,7 +3659,7 @@
   // Ganti data peranti ini dengan data dari Drive.
   function gunaJauh(jauh, mesej) {
     const diUtama = lihat === null || lihat === kunciUtama();
-    data = { v: 1, sheets: bersihSheets(jauh.sheets), gaji: bersihGaji(jauh.gaji), kumpulan: bersihKumpulan(jauh.kumpulan), hutang: bersihHutang(jauh.hutang), gabungan: bersihGabungan(jauh.gabungan), tertunda: bersihTertunda(jauh.tertunda), aliasSlip: bersihAlias(jauh.aliasSlip), diubah: Number(jauh.diubah) || Date.now() };
+    data = { v: 1, sheets: bersihSheets(jauh.sheets), gaji: bersihGaji(jauh.gaji), kumpulan: bersihKumpulan(jauh.kumpulan), hutang: bersihHutang(jauh.hutang), gabungan: bersihGabungan(jauh.gabungan), tertunda: bersihTertunda(jauh.tertunda), aliasSlip: bersihAlias(jauh.aliasSlip), harian: bersihHarian(jauh.harian), diubah: Number(jauh.diubah) || Date.now() };
     kemasGabungan();
     pastikanKumpulan();
     simpan({ kekal: true });
