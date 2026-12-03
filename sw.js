@@ -3,7 +3,7 @@
    atau lambat lebih 4 saat, guna salinan tersimpan. */
 // Apps lain di alamat github.io yang sama ada simpanan sendiri; hanya urus yang bermula dengan awalan ini.
 const AWALAN = 'bajet-bulanan-';
-const CACHE = AWALAN + 'v20';
+const CACHE = AWALAN + 'v21';
 const FAIL = [
   './',
   'index.html',

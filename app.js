@@ -20,7 +20,7 @@
   const KUNCI_SIMPAN = 'bajet-bulanan-v1';
   const KUNCI_TETAPAN = 'bajet-bulanan-tetapan';
   // Versi aplikasi untuk footer. Naikkan bersama CACHE dalam sw.js setiap kali dikemas kini.
-  const VERSI = 'v20';
+  const VERSI = 'v21';
 
   const $ = (id) => document.getElementById(id);
 
@@ -3458,7 +3458,7 @@
     paparChipHarian(lama ? lama.l : '');
     kiraBakiHarian();
     hrBorang.showModal();
-    $('hrJumlah').focus();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // jangan naikkan keyboard sendiri
   }
 
   function tambahEntriHarian(k, e) {
@@ -3489,7 +3489,6 @@
   $('hrBatal').addEventListener('click', () => hrBorang.close());
   $('hrJumlah').addEventListener('input', kiraBakiHarian);
   $('hrLabel').addEventListener('input', tandaChip);
-  $('hrChip').addEventListener('pointerdown', (ev) => { if (ev.target.closest('button')) ev.preventDefault(); });
   $('hrChip').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;
@@ -3503,6 +3502,7 @@
     $('hrLabel').value = b.dataset.lbl;
     $('hrLainBaris').hidden = true;
     tandaChip();
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); // tutup keyboard
   });
   $('hrHariIni').addEventListener('click', () => { $('hrTarikh').value = hariIniIso(); });
   $('hrSemalam').addEventListener('click', () => { const d = hariIni(); $('hrTarikh').value = isoDari(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1)); });
